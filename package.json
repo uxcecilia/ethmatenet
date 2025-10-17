@@ -8,14 +8,17 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zerpajose/matenet.git"
+    "url": "git+https://github.com/uxcecilia/ethmatenet.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/zerpajose/matenet/issues"
+    "url": "https://github.com/uxcecilia/ethmatenet/issues"
   },
-  "homepage": "https://github.com/zerpajose/matenet#readme"
+  "homepage": "https://github.com/uxcecilia/ethmatenet#readme",
+  "volta": {
+    "node": "22.20.0"
+  }
 }
