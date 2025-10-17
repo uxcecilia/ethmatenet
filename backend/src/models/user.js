@@ -1,0 +1,52 @@
+import mongoose, { Schema } from "mongoose";
+import { randomUUID } from "node:crypto";
+import { hashAndEncryptField, decrypt } from "../helpers/crypt-utils.js";
+
+/**
+ * User Schema
+ * @schema User
+ */
+const UserSchema = new Schema({
+  userId: { type: String, required: true, default: () => randomUUID() },
+  email: { type: String, required: true, unique: true },
+  username: { type: String, required: true, unique: true },
+  password: {
+    type: String,
+    required: true,
+  },
+});
+
+
+/**
+ * Pre-save hook to hash and encrypt password if modified
+ * @returns {Promise<void>}
+ */
+UserSchema.pre('save', function (next) {
+  if (this.isModified('password')) {
+    this.password = hashAndEncryptField(this.password);
+  }
+  next();
+});
+
+
+/**
+ * Instance method to compare input password with stored password
+ * @param {string} candidatePassword - The password to compare
+ * @returns {boolean} - True if passwords match, false otherwise
+ */
+UserSchema.methods.comparePassword = function (candidatePassword) {
+  try {
+    // Decrypt stored password
+    const decryptedHash = decrypt(this.password);
+    // Hash the candidate password and compare with decrypted hash
+    // Use bcrypt to compare
+    const bcrypt = require('bcrypt');
+    return bcrypt.compareSync(candidatePassword, decryptedHash);
+  } catch (err) {
+    return false;
+  }
+};
+
+const User = mongoose.model("User", UserSchema);
+
+export default User;
