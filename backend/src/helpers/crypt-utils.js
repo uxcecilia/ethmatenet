@@ -34,7 +34,6 @@ function encrypt(field) {
   const cipher = crypto.createCipheriv('aes-256-ctr', key, iv);
   let encrypted = cipher.update(field, 'utf8', 'hex');
   encrypted += cipher.final('hex');
-  console.log('Encrypted field:', encrypted + ';' + iv);
   return `${encrypted};${iv}`;
 }
 
