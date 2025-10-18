@@ -19,6 +19,13 @@ const UserSchema = new Schema({
   bio: { type: String },
   referralCode: { type: String, unique: true },
   friends: [{ type: String }, { default: [] }], // Array of userIds
+  socials: {
+    twitter: { type: String },
+    instagram: { type: String },
+    linkedin: { type: String },
+    farcaster: { type: String },
+    base: { type: String },
+  },
 }, { timestamps: true });
 
 /**
@@ -45,7 +52,8 @@ UserSchema.methods.comparePassword = function (candidatePassword) {
     // Use bcrypt to compare
     const bcrypt = require('bcrypt');
     return bcrypt.compareSync(candidatePassword, decryptedHash);
-  } catch (err) {
+  } catch (error) {
+    console.error('Error comparing passwords:', error);
     return false;
   }
 };
