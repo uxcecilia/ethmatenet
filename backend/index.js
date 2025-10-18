@@ -1,12 +1,19 @@
 import app from './src/config/express.js';
-import api from './src/routes/api.js';
+import user from './src/routes/user.routes.js';
+import friend from './src/routes/friend.routes.js';
 import { connectDB } from './src/services/db.js';
 
 await connectDB();
 
 const PORT = process.env.PORT || 3000;
 
-app.use('/api', api);
+app.use('/api/user', user);
+app.use('/api/friend', friend);
+
+app.get('/api/healthcheck', (req, res) => {
+  res.status(200).json({ status: 'OK' });
+});
+
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
