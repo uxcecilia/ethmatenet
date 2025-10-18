@@ -39,7 +39,7 @@ function encrypt(field) {
 
 /**
  * Decrypts a field.
- * @param {string} encryptedFieldAndIv 
+ * @param {string} encryptedFieldAndIv
  * @returns {string} - The decrypted field.
  */
 export function decrypt(encryptedFieldAndIv) {

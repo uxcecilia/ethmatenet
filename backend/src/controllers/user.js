@@ -1,8 +1,8 @@
-import User from "../models/user.js";
-import FriendRequest from "../models/friend-request.js";
-import { createInteraction } from "../components/interaction.js";
-import { generateCryptoCode } from "../helpers/string-utils.js";
-import { INTERACTION_POINTS, INTERACTION_TYPES } from "../helpers/constants.js";
+import User from '../models/user.js';
+import FriendRequest from '../models/friend-request.js';
+import { createInteraction } from '../components/interaction.js';
+import { generateCryptoCode } from '../helpers/string-utils.js';
+import { INTERACTION_POINTS, INTERACTION_TYPES } from '../helpers/constants.js';
 
 /**
  * Creates a new user
@@ -53,12 +53,12 @@ export async function create(user) {
   } catch (error) {
     throw new Error(error.message);
   }
-};
+}
 
 export async function findById(userId) {
   return User.findOne({ userId });
-};
+}
 
 export async function findByEmail(email) {
   return User.findOne({ email });
-};
+}

@@ -5,17 +5,17 @@ export async function getPoints(userId) {
     {
       $match: {
         userId,
-      }
+      },
     },
     {
       $group: {
-        _id: "$userId",
+        _id: '$userId',
         totalPoints: {
-          $sum: "$pointValue"
-        }
+          $sum: '$pointValue',
+        },
       },
     },
   ]);
-  
+
   return points[0]?.totalPoints || 0;
 }

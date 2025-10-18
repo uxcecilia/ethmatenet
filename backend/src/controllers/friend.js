@@ -1,7 +1,7 @@
-import User from "../models/user.js";
-import FriendRequest from "../models/friend-request.js";
-import { createInteraction } from "../components/interaction.js";
-import { INTERACTION_POINTS, INTERACTION_TYPES } from "../helpers/constants.js";
+import User from '../models/user.js';
+import FriendRequest from '../models/friend-request.js';
+import { createInteraction } from '../components/interaction.js';
+import { INTERACTION_POINTS, INTERACTION_TYPES } from '../helpers/constants.js';
 
 /**
  * Sends a friend request to the user with the given username or referral code.
@@ -33,10 +33,10 @@ export async function addFriendRequest({ sender, receiverUsername, referrerCode 
     status: 'PENDING',
   });
   return friendRequest;
-};
+}
 
 /**
- * 
+ *
  * Accepts a friend request from the user
  * @param {Object} params
  * @param {User} params.senderId - The userId of the user who sent the friend request
@@ -53,7 +53,7 @@ export async function acceptFriendRequest({ senderId, receiverId }) {
   const friendRequest = await FriendRequest.findOneAndUpdate(
     { senderId, receiverId: receiver.userId, status: 'PENDING' },
     { status: 'ACCEPTED' },
-    { new: true }
+    { new: true },
   );
   if (!friendRequest) {
     throw new Error('Friend request not found');
@@ -69,8 +69,8 @@ export async function acceptFriendRequest({ senderId, receiverId }) {
       userId: receiverId,
       type: INTERACTION_TYPES.ADD_FRIEND,
       pointValue: INTERACTION_POINTS.ADD_FRIEND,
-    })
+    }),
   ]);
 
   return friendRequest;
-};
+}

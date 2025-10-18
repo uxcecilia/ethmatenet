@@ -9,14 +9,14 @@ router.get('/siwe/nonce', async function (_, res) {
 });
 
 router.post('/siwe/verify', async function (req, res) {
-    const { message, signature } = req.body;
-    const siweMessage = new SiweMessage(message);
-    try {
-        await siweMessage.verify({ signature });
-        res.send(true);
-    } catch {
-        res.send(false);
-    }
+  const { message, signature } = req.body;
+  const siweMessage = new SiweMessage(message);
+  try {
+    await siweMessage.verify({ signature });
+    res.send(true);
+  } catch {
+    res.send(false);
+  }
 });
 
 export default router;

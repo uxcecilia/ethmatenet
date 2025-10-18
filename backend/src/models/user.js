@@ -1,32 +1,35 @@
-import mongoose, { Schema } from "mongoose";
-import { randomUUID } from "node:crypto";
-import { hashAndEncryptField, decrypt } from "../helpers/crypt-utils.js";
+import mongoose, { Schema } from 'mongoose';
+import { randomUUID } from 'node:crypto';
+import { hashAndEncryptField, decrypt } from '../helpers/crypt-utils.js';
 
 /**
  * User Schema
  * @schema User
  */
-const UserSchema = new Schema({
-  userId: { type: String, required: true, default: () => randomUUID() },
-  email: { type: String, required: true, unique: true },
-  username: { type: String, required: true, unique: true },
-  password: {
-    type: String,
-    required: true,
+const UserSchema = new Schema(
+  {
+    userId: { type: String, required: true, default: () => randomUUID() },
+    email: { type: String, required: true, unique: true },
+    username: { type: String, required: true, unique: true },
+    password: {
+      type: String,
+      required: true,
+    },
+    walletAddress: { type: String, unique: true, sparse: true },
+    profilePictureUrl: { type: String },
+    bio: { type: String },
+    referralCode: { type: String, unique: true },
+    friends: [{ type: String }, { default: [] }], // Array of userIds
+    socials: {
+      twitter: { type: String },
+      instagram: { type: String },
+      linkedin: { type: String },
+      farcaster: { type: String },
+      base: { type: String },
+    },
   },
-  walletAddress: { type: String, unique: true, sparse: true },
-  profilePictureUrl: { type: String },
-  bio: { type: String },
-  referralCode: { type: String, unique: true },
-  friends: [{ type: String }, { default: [] }], // Array of userIds
-  socials: {
-    twitter: { type: String },
-    instagram: { type: String },
-    linkedin: { type: String },
-    farcaster: { type: String },
-    base: { type: String },
-  },
-}, { timestamps: true });
+  { timestamps: true },
+);
 
 /**
  * Pre-save hook to hash and encrypt password if modified
@@ -58,6 +61,6 @@ UserSchema.methods.comparePassword = function (candidatePassword) {
   }
 };
 
-const User = mongoose.model("User", UserSchema);
+const User = mongoose.model('User', UserSchema);
 
 export default User;

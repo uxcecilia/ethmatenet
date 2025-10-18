@@ -22,7 +22,7 @@ router.post('/', async (req, res) => {
     res.status(201).json({ user });
   } catch (error) {
     res.status(500).json({ error: 'Internal server error', message: error.message });
-  } 
+  }
 });
 
 router.get('/points/:userId', async (req, res) => {
@@ -31,7 +31,7 @@ router.get('/points/:userId', async (req, res) => {
     res.status(200).json({ points });
   } catch (error) {
     res.status(500).json({ error: 'Internal server error', message: error.message });
-  } 
+  }
 });
 
 export default router;
