@@ -14,8 +14,12 @@ const UserSchema = new Schema({
     type: String,
     required: true,
   },
-});
-
+  walletAddress: { type: String, unique: true, sparse: true },
+  profilePictureUrl: { type: String },
+  bio: { type: String },
+  referralCode: { type: String, unique: true },
+  friends: [{ type: String }, { default: [] }], // Array of userIds
+}, { timestamps: true });
 
 /**
  * Pre-save hook to hash and encrypt password if modified
@@ -27,7 +31,6 @@ UserSchema.pre('save', function (next) {
   }
   next();
 });
-
 
 /**
  * Instance method to compare input password with stored password
