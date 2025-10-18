@@ -1,12 +1,12 @@
 import express from 'express';
-import * as User from '../controllers/user.js';
+import * as FriendRequest from '../controllers/friend.js';
 
 const router = express.Router();
 
 router.post('/request', async (req, res) => {
   try {
     const { username, referrerCode } = req.body;
-    const user = await User.addFriendRequest({ sender: req.user, receiverUsername: username, referrerCode });
+    const user = await FriendRequest.addFriendRequest({ sender: req.user, receiverUsername: username, referrerCode });
     res.status(200).json({ user });
   } catch (error) {
     res.status(500).json({ error: 'Internal server error', message: error.message });
@@ -15,8 +15,8 @@ router.post('/request', async (req, res) => {
 
 router.post('/accept', async (req, res) => {
   try {
-    const { username, referrerCode } = req.body;
-    const user = await User.acceptFriendRequest({ sender: req.user, receiverUsername: username, referrerCode });
+    const { senderId, receiverId } = req.body;
+    const user = await FriendRequest.acceptFriendRequest({ senderId, receiverId });
     res.status(200).json({ user });
   } catch (error) {
     res.status(500).json({ error: 'Internal server error', message: error.message });
